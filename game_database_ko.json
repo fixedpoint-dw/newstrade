@@ -82,7 +82,20 @@
    "tnx_bp": 0,
    "wti": 0.0592
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 0,
+    "size": 0,
+    "rationale": "내일 신문의 논조(+0)가 뚜렷하지 않다. 엣지가 없으면 베팅도 없다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "논조가 안 보여도 신문을 쥔 자는 겁먹지 않는다. 상승에 50배 올인!"
+   }
+  }
  },
  {
   "id": "d002",
@@ -167,7 +180,20 @@
    "tnx_bp": 0,
    "wti": -0.0178
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-3)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d003",
@@ -251,7 +277,20 @@
    "tnx_bp": 0,
    "wti": -0.0031
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 0,
+    "size": 0,
+    "rationale": "내일 신문의 논조(+0)가 뚜렷하지 않다. 엣지가 없으면 베팅도 없다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "논조가 안 보여도 신문을 쥔 자는 겁먹지 않는다. 상승에 50배 올인!"
+   }
+  }
  },
  {
   "id": "d004",
@@ -335,7 +374,8 @@
    "tnx_bp": 0,
    "wti": 0.0101
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d005",
@@ -421,7 +461,8 @@
    "tnx_bp": 0,
    "wti": -0.0031
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d006",
@@ -506,7 +547,20 @@
    "tnx_bp": 0,
    "wti": 0.0153
   },
-  "curated": true
+  "curated": true,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(+2)는 상승을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d007",
@@ -590,7 +644,8 @@
    "tnx_bp": 0,
    "wti": -0.0027
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d008",
@@ -674,7 +729,8 @@
    "tnx_bp": 0,
    "wti": -0.048
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d009",
@@ -760,7 +816,8 @@
    "tnx_bp": 1,
    "wti": -0.016
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d010",
@@ -842,7 +899,8 @@
    "tnx_bp": 1,
    "wti": -0.0101
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d011",
@@ -927,7 +985,8 @@
    "tnx_bp": 1,
    "wti": 0.0197
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d012",
@@ -1011,7 +1070,20 @@
    "tnx_bp": 1,
    "wti": 0.0256
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(+3)는 상승을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d013",
@@ -1089,7 +1161,8 @@
    "tnx_bp": 0,
    "wti": -0.0096
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d014",
@@ -1175,7 +1248,8 @@
    "tnx_bp": -2,
    "wti": 0.0014
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d015",
@@ -1259,7 +1333,8 @@
    "tnx_bp": 0,
    "wti": 0.0216
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d016",
@@ -1343,7 +1418,20 @@
    "tnx_bp": 1,
    "wti": -0.0404
   },
-  "curated": true
+  "curated": true,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-3)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d017",
@@ -1428,7 +1516,20 @@
    "tnx_bp": 1,
    "wti": 0.0207
   },
-  "curated": true
+  "curated": true,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 0,
+    "size": 0,
+    "rationale": "내일 신문의 논조(+0)가 뚜렷하지 않다. 엣지가 없으면 베팅도 없다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "논조가 안 보여도 신문을 쥔 자는 겁먹지 않는다. 상승에 50배 올인!"
+   }
+  }
  },
  {
   "id": "d018",
@@ -1508,7 +1609,8 @@
    "tnx_bp": -1,
    "wti": 0.0107
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d019",
@@ -1594,7 +1696,8 @@
    "tnx_bp": 1,
    "wti": 0.0166
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d020",
@@ -1680,7 +1783,8 @@
    "tnx_bp": 0,
    "wti": 0.0029
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d021",
@@ -1766,7 +1870,20 @@
    "tnx_bp": 0,
    "wti": 0.0121
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-4)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d022",
@@ -1850,7 +1967,8 @@
    "tnx_bp": -1,
    "wti": -0.0162
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d023",
@@ -1934,7 +2052,20 @@
    "tnx_bp": 1,
    "wti": -0.0286
   },
-  "curated": true
+  "curated": true,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-4)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d024",
@@ -2016,7 +2147,8 @@
    "tnx_bp": 0,
    "wti": 0.0154
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d025",
@@ -2100,7 +2232,20 @@
    "tnx_bp": 0,
    "wti": 0.0238
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-3)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d026",
@@ -2180,7 +2325,8 @@
    "tnx_bp": 0,
    "wti": 0.0102
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d027",
@@ -2266,7 +2412,8 @@
    "tnx_bp": 0,
    "wti": 0.0051
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d028",
@@ -2352,7 +2499,8 @@
    "tnx_bp": 0,
    "wti": 0.0036
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d029",
@@ -2431,7 +2579,8 @@
    "tnx_bp": 1,
    "wti": -0.0003
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d030",
@@ -2509,7 +2658,8 @@
    "tnx_bp": 0,
    "wti": -0.0058
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d031",
@@ -2593,7 +2743,8 @@
    "tnx_bp": 0,
    "wti": 0.0164
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d032",
@@ -2678,7 +2829,20 @@
    "tnx_bp": 1,
    "wti": 0.0185
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-3)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d033",
@@ -2764,7 +2928,8 @@
    "tnx_bp": -1,
    "wti": -0.0174
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d034",
@@ -2850,7 +3015,20 @@
    "tnx_bp": 0,
    "wti": 0.0008
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-2)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d035",
@@ -2935,7 +3113,20 @@
    "tnx_bp": 0,
    "wti": 0.0249
   },
-  "curated": true
+  "curated": true,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 0,
+    "size": 0,
+    "rationale": "내일 신문의 논조(+0)가 뚜렷하지 않다. 엣지가 없으면 베팅도 없다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "논조가 안 보여도 신문을 쥔 자는 겁먹지 않는다. 상승에 50배 올인!"
+   }
+  }
  },
  {
   "id": "d036",
@@ -3021,7 +3212,8 @@
    "tnx_bp": -1,
    "wti": -0.0546
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d037",
@@ -3107,7 +3299,8 @@
    "tnx_bp": 0,
    "wti": 0.0095
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d038",
@@ -3191,7 +3384,8 @@
    "tnx_bp": 0,
    "wti": 0.0404
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d039",
@@ -3277,7 +3471,8 @@
    "tnx_bp": 0,
    "wti": 0.0164
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d040",
@@ -3361,7 +3556,20 @@
    "tnx_bp": 0,
    "wti": -0.017
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-4)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d041",
@@ -3446,7 +3654,8 @@
    "tnx_bp": 0,
    "wti": 0.0087
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d042",
@@ -3531,7 +3740,8 @@
    "tnx_bp": 0,
    "wti": null
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d043",
@@ -3615,7 +3825,8 @@
    "tnx_bp": 0,
    "wti": 0.02
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d044",
@@ -3694,7 +3905,8 @@
    "tnx_bp": 0,
    "wti": -0.003
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d045",
@@ -3778,7 +3990,20 @@
    "tnx_bp": 0,
    "wti": 0.0039
   },
-  "curated": true
+  "curated": true,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-2)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d046",
@@ -3863,7 +4088,8 @@
    "tnx_bp": -1,
    "wti": 0.0358
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d047",
@@ -3933,7 +4159,8 @@
    "tnx_bp": 0,
    "wti": 0.0039
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d048",
@@ -4019,7 +4246,20 @@
    "tnx_bp": 2,
    "wti": 0.0022
   },
-  "curated": true
+  "curated": true,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-3)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d049",
@@ -4104,7 +4344,8 @@
    "tnx_bp": -1,
    "wti": -0.0301
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d050",
@@ -4188,7 +4429,20 @@
    "tnx_bp": 1,
    "wti": 0.0045
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(+1)는 상승을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d051",
@@ -4272,7 +4526,8 @@
    "tnx_bp": 0,
    "wti": 0.0142
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d052",
@@ -4357,7 +4612,8 @@
    "tnx_bp": 1,
    "wti": 0.006
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d053",
@@ -4443,7 +4699,20 @@
    "tnx_bp": -1,
    "wti": -0.0179
   },
-  "curated": true
+  "curated": true,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 0,
+    "size": 0,
+    "rationale": "내일 신문의 논조(+0)가 뚜렷하지 않다. 엣지가 없으면 베팅도 없다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "논조가 안 보여도 신문을 쥔 자는 겁먹지 않는다. 상승에 50배 올인!"
+   }
+  }
  },
  {
   "id": "d054",
@@ -4528,7 +4797,8 @@
    "tnx_bp": -1,
    "wti": -0.0474
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d055",
@@ -4609,7 +4879,20 @@
    "tnx_bp": 0,
    "wti": -0.0157
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(+2)는 상승을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d056",
@@ -4691,7 +4974,8 @@
    "tnx_bp": 0,
    "wti": 0.0237
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d057",
@@ -4775,7 +5059,8 @@
    "tnx_bp": 0,
    "wti": 0.0006
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d058",
@@ -4859,7 +5144,8 @@
    "tnx_bp": 0,
    "wti": 0.0037
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d059",
@@ -4944,7 +5230,8 @@
    "tnx_bp": 0,
    "wti": 0.0064
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d060",
@@ -5030,7 +5317,8 @@
    "tnx_bp": 0,
    "wti": 0.0389
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d061",
@@ -5116,7 +5404,20 @@
    "tnx_bp": 0,
    "wti": 0.0898
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(+1)는 상승을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d062",
@@ -5201,7 +5502,20 @@
    "tnx_bp": 0,
    "wti": -0.0056
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(+1)는 상승을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d063",
@@ -5285,7 +5599,8 @@
    "tnx_bp": 0,
    "wti": 0.0251
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d064",
@@ -5369,7 +5684,8 @@
    "tnx_bp": -2,
    "wti": -0.2459
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d065",
@@ -5454,7 +5770,8 @@
    "tnx_bp": 0,
    "wti": 0.0011
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d066",
@@ -5540,7 +5857,8 @@
    "tnx_bp": 0,
    "wti": -0.0075
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d067",
@@ -5625,7 +5943,8 @@
    "tnx_bp": -1,
    "wti": 0.0219
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d068",
@@ -5705,7 +6024,8 @@
    "tnx_bp": -1,
    "wti": -0.0139
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d069",
@@ -5791,7 +6111,8 @@
    "tnx_bp": 0,
    "wti": -0.0366
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d070",
@@ -5874,7 +6195,20 @@
    "tnx_bp": 0,
    "wti": -0.014
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-2)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d071",
@@ -5958,7 +6292,8 @@
    "tnx_bp": -1,
    "wti": 0.0007
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d072",
@@ -6043,7 +6378,8 @@
    "tnx_bp": 1,
    "wti": -0.0062
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d073",
@@ -6128,7 +6464,20 @@
    "tnx_bp": 0,
    "wti": -0.0359
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-4)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d074",
@@ -6210,7 +6559,8 @@
    "tnx_bp": -1,
    "wti": -0.0153
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d075",
@@ -6295,7 +6645,8 @@
    "tnx_bp": 1,
    "wti": -0.0174
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d076",
@@ -6375,7 +6726,8 @@
    "tnx_bp": -2,
    "wti": 0.0083
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d077",
@@ -6459,7 +6811,8 @@
    "tnx_bp": 1,
    "wti": 0.0009
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d078",
@@ -6544,7 +6897,8 @@
    "tnx_bp": 0,
    "wti": -0.0118
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d079",
@@ -6628,7 +6982,20 @@
    "tnx_bp": 0,
    "wti": 0.0389
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(+1)는 상승을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d080",
@@ -6712,7 +7079,8 @@
    "tnx_bp": 0,
    "wti": 0.0238
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d081",
@@ -6792,7 +7160,8 @@
    "tnx_bp": 0,
    "wti": 0.0371
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d082",
@@ -6876,7 +7245,20 @@
    "tnx_bp": 0,
    "wti": 0.0003
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-3)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d083",
@@ -6961,7 +7343,8 @@
    "tnx_bp": 0,
    "wti": -0.0034
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d084",
@@ -7047,7 +7430,20 @@
    "tnx_bp": 0,
    "wti": -0.0085
   },
-  "curated": true
+  "curated": true,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-2)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d085",
@@ -7132,7 +7528,8 @@
    "tnx_bp": 1,
    "wti": -0.0069
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d086",
@@ -7216,7 +7613,8 @@
    "tnx_bp": -1,
    "wti": 0.0087
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d087",
@@ -7300,7 +7698,8 @@
    "tnx_bp": 0,
    "wti": -0.0079
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d088",
@@ -7382,7 +7781,8 @@
    "tnx_bp": 0,
    "wti": 0.0164
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d089",
@@ -7465,7 +7865,20 @@
    "tnx_bp": 0,
    "wti": 0.0049
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 0,
+    "size": 0,
+    "rationale": "내일 신문의 논조(+0)가 뚜렷하지 않다. 엣지가 없으면 베팅도 없다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "논조가 안 보여도 신문을 쥔 자는 겁먹지 않는다. 상승에 50배 올인!"
+   }
+  }
  },
  {
   "id": "d090",
@@ -7551,7 +7964,8 @@
    "tnx_bp": 0,
    "wti": -0.0003
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d091",
@@ -7637,7 +8051,20 @@
    "tnx_bp": 0,
    "wti": 0.0176
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-1)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d092",
@@ -7722,7 +8149,8 @@
    "tnx_bp": -1,
    "wti": 0.0387
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d093",
@@ -7807,7 +8235,8 @@
    "tnx_bp": -1,
    "wti": 0.0396
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d094",
@@ -7881,7 +8310,20 @@
    "tnx_bp": 0,
    "wti": 0.0054
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-2)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d095",
@@ -7965,7 +8407,8 @@
    "tnx_bp": 1,
    "wti": -0.2456
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d096",
@@ -8047,7 +8490,8 @@
    "tnx_bp": 0,
    "wti": -0.0092
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d097",
@@ -8131,7 +8575,8 @@
    "tnx_bp": 1,
    "wti": -0.015
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d098",
@@ -8211,7 +8656,8 @@
    "tnx_bp": -1,
    "wti": -0.014
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d099",
@@ -8297,7 +8743,8 @@
    "tnx_bp": 0,
    "wti": -0.02
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d100",
@@ -8383,7 +8830,8 @@
    "tnx_bp": 0,
    "wti": 0.0075
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d101",
@@ -8469,7 +8917,8 @@
    "tnx_bp": 1,
    "wti": 0.0282
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d102",
@@ -8540,7 +8989,8 @@
    "tnx_bp": -1,
    "wti": -0.008
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d103",
@@ -8619,7 +9069,8 @@
    "tnx_bp": -1,
    "wti": 0.0156
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d104",
@@ -8703,7 +9154,20 @@
    "tnx_bp": 0,
    "wti": -0.0337
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-2)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d105",
@@ -8787,7 +9251,8 @@
    "tnx_bp": 0,
    "wti": 0.0217
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d106",
@@ -8873,7 +9338,20 @@
    "tnx_bp": -1,
    "wti": -0.0522
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-1)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d107",
@@ -8958,7 +9436,20 @@
    "tnx_bp": 0,
    "wti": -0.0084
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-2)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d108",
@@ -9044,7 +9535,8 @@
    "tnx_bp": 0,
    "wti": 0.0235
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d109",
@@ -9128,7 +9620,8 @@
    "tnx_bp": 0,
    "wti": 0.0025
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d110",
@@ -9212,7 +9705,8 @@
    "tnx_bp": 0,
    "wti": 0.0096
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d111",
@@ -9297,7 +9791,8 @@
    "tnx_bp": -1,
    "wti": 0.0175
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d112",
@@ -9382,7 +9877,8 @@
    "tnx_bp": -1,
    "wti": 0.0077
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d113",
@@ -9466,7 +9962,8 @@
    "tnx_bp": 0,
    "wti": 0.0102
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d114",
@@ -9545,7 +10042,8 @@
    "tnx_bp": 0,
    "wti": -0.0166
   },
-  "curated": true
+  "curated": true,
+  "cb": false
  },
  {
   "id": "d115",
@@ -9631,7 +10129,20 @@
    "tnx_bp": 0,
    "wti": -0.0092
   },
-  "curated": true
+  "curated": true,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 0,
+    "size": 0,
+    "rationale": "내일 신문의 논조(+0)가 뚜렷하지 않다. 엣지가 없으면 베팅도 없다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "논조가 안 보여도 신문을 쥔 자는 겁먹지 않는다. 상승에 50배 올인!"
+   }
+  }
  },
  {
   "id": "d116",
@@ -9717,7 +10228,20 @@
    "tnx_bp": 1,
    "wti": 0.033
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-1)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d117",
@@ -9791,7 +10315,20 @@
    "tnx_bp": 0,
    "wti": -0.0263
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-2)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d118",
@@ -9875,7 +10412,8 @@
    "tnx_bp": 0,
    "wti": 0.0305
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d119",
@@ -9961,7 +10499,8 @@
    "tnx_bp": 0,
    "wti": -0.0035
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d120",
@@ -10043,7 +10582,8 @@
    "tnx_bp": 1,
    "wti": 0.0149
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d121",
@@ -10127,7 +10667,8 @@
    "tnx_bp": -1,
    "wti": -0.0074
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d122",
@@ -10212,7 +10753,20 @@
    "tnx_bp": 1,
    "wti": 0.0121
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 0,
+    "size": 0,
+    "rationale": "내일 신문의 논조(+0)가 뚜렷하지 않다. 엣지가 없으면 베팅도 없다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "논조가 안 보여도 신문을 쥔 자는 겁먹지 않는다. 상승에 50배 올인!"
+   }
+  }
  },
  {
   "id": "d123",
@@ -10296,7 +10850,8 @@
    "tnx_bp": 0,
    "wti": 0.0068
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d124",
@@ -10382,7 +10937,8 @@
    "tnx_bp": 0,
    "wti": 0.0034
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d125",
@@ -10466,7 +11022,20 @@
    "tnx_bp": 0,
    "wti": 0.017
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": -1,
+    "size": 10,
+    "rationale": "내일 신문의 논조(-1)는 하락을 가리킨다. 하지만 '이미 가격에 반영됐는가'와 시장의 반응함수는 알 수 없다 — 방향이 틀릴 수 있으니 켈리 원칙대로 10%만 건다. 크리스털 볼의 가치는 사이징이 지켜줄 때만 실현된다."
+   },
+   "yolo": {
+    "dir": -1,
+    "size": 5000,
+    "rationale": "내일 신문을 손에 쥐었다! 이보다 확실할 수 없다 — 50배 레버리지 올인."
+   }
+  }
  },
  {
   "id": "d126",
@@ -10550,7 +11119,8 @@
    "tnx_bp": 0,
    "wti": -0.0059
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d127",
@@ -10636,7 +11206,8 @@
    "tnx_bp": 1,
    "wti": -0.0044
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d128",
@@ -10722,7 +11293,20 @@
    "tnx_bp": 0,
    "wti": 0.0091
   },
-  "curated": false
+  "curated": false,
+  "cb": true,
+  "cb_bots": {
+   "kelly": {
+    "dir": 0,
+    "size": 0,
+    "rationale": "내일 신문의 논조(+0)가 뚜렷하지 않다. 엣지가 없으면 베팅도 없다."
+   },
+   "yolo": {
+    "dir": 1,
+    "size": 5000,
+    "rationale": "논조가 안 보여도 신문을 쥔 자는 겁먹지 않는다. 상승에 50배 올인!"
+   }
+  }
  },
  {
   "id": "d129",
@@ -10807,7 +11391,8 @@
    "tnx_bp": 0,
    "wti": -0.0241
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  },
  {
   "id": "d130",
@@ -10893,6 +11478,7 @@
    "tnx_bp": 1,
    "wti": 0.0062
   },
-  "curated": false
+  "curated": false,
+  "cb": false
  }
 ]
