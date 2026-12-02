@@ -561,6 +561,7 @@ en: {
   rRounds:"Rounds per game", rRoundsD:n=>`Sampled without replacement from ${n} days.`,
   rGap:"Show overnight gap", rGapD:"Today's open vs yesterday's close — knowable at bet time. Turn off if it feels too revealing.",
   rSolo:"Solo practice mode", rSoloD:"Off by default — with unlimited replays, students could memorize the days before class.",
+  rCurated:"Curated days only", rCuratedD:n=> n>0 ? `Use only the ${n} days marked by curate_dates.py — days when the morning paper's tone matched the market's direction. Deliberate selection bias; worth disclosing to students.` : "No curated days found in the data files — run curate_dates.py on the two JSONs and re-upload them.",
   dataD:"Put game_database_en.json / game_database_ko.json next to index.html in the repo.",
   dataLoaded:n=>`loaded · ${n} days`, dataMissing:"not found → built-in sample", reload:"Reload files",
   lbReset:"Reset leaderboard", lbResetC:"Delete the entire leaderboard? This cannot be undone.",
@@ -644,6 +645,7 @@ ko: {
   rRounds:"게임당 라운드 수", rRoundsD:n=>`${n}일 중에서 중복 없이 추출됩니다.`,
   rGap:"오버나이트 갭 표시", rGapD:"당일 시가 vs 전일 종가 — 베팅 시점에 알 수 있는 정보입니다. 과하다고 판단되면 끄세요.",
   rSolo:"혼자 연습 모드", rSoloD:"기본 꺼짐 — 무제한 반복 플레이로 수업 전에 날짜와 정답을 외울 수 있습니다.",
+  rCurated:"큐레이션된 날만 사용", rCuratedD:n=> n>0 ? `curate_dates.py가 표시한 ${n}일 — 조간의 논조와 시장 방향이 일치했던 날 — 만 출제합니다. 의도된 선별이므로 수업에서 공개를 권장합니다.` : "데이터 파일에 큐레이션 표시가 없습니다 — 두 JSON에 curate_dates.py를 실행한 뒤 다시 업로드하세요.",
   dataD:"저장소에서 index.html과 같은 폴더에 game_database_en.json / game_database_ko.json을 두세요.",
   dataLoaded:n=>`로드됨 · ${n}일`, dataMissing:"없음 → 내장 샘플 사용", reload:"파일 다시 불러오기",
   lbReset:"리더보드 초기화", lbResetC:"리더보드 전체를 삭제할까요? 되돌릴 수 없습니다.",
@@ -684,13 +686,14 @@ ko: {
 const DEFAULT_CONFIG = {
   bots:{ novice:true, intermediate:true, advanced:true },
   infoFeature:true, infoPrice:10000, revealMode:false, botsCanBuy:true,
-  roundsPerSession:10, turnSeconds:60, revealSeconds:30, showGap:true, soloEnabled:false
+  roundsPerSession:10, turnSeconds:60, revealSeconds:30, showGap:true, soloEnabled:false, curatedOnly:false
 };
 
 const START_CAPITAL = 1000000;
 const RUIN_FLOOR = 10000;               // 자본이 이 밑으로 떨어지면 파산(탈락)
 const MAX_POS = 500;                    // 포지션 한도 ±500% (5x)
-const VAR95 = 0.0183;                   // 데이터셋의 |시가→종가| 일간 변동 95퍼센타일
+const VAR95 = 0.0183;
+const IDLE_RESET_MS = 30*60*1000;       // 방치된 게임 자동 초기화 (30분)                   // 데이터셋의 |시가→종가| 일간 변동 95퍼센타일
 const KRW = n => "₩" + Math.round(n).toLocaleString("ko-KR");
 const signKRW = n => (n>=0?"+":"−") + KRW(Math.abs(n)).slice(1);
 const pctf = r => (r>=0?"+":"") + (r*100).toFixed(2) + "%";
@@ -732,6 +735,7 @@ function App(){
   const settlingRef = useRef(false);
   const allInRef = useRef(null);
   const advRef = useRef(false);
+  const staleRef = useRef(false);
 
   // ---- solo state ----
   const [sc, setSc] = useState(DEFAULT_CONFIG);
@@ -845,7 +849,8 @@ function App(){
 
   // ---- host actions ----
   function hostStart(){
-    const base = anyDb;
+    const curList = anyDb.filter(d=>d.curated);
+    const base = (cfg.curatedOnly && curList.length>0) ? curList : anyDb;
     const nR = Math.max(1, Math.min(cfg.roundsPerSession, base.length));
     const ids = shuffle(base.map(d=>d.id)).slice(0, nR);
     const cfgS = { infoFeature:cfg.infoFeature, infoPrice:cfg.infoPrice, revealMode:cfg.revealMode,
@@ -858,7 +863,7 @@ function App(){
       Store.set(`room/players/${id2}/busted`, false);
     });
     Store.set("room/state", { phase:"betting", round:0, total:nR, dateIds:ids, cfg:cfgS,
-      botCaps:bc, saved:false, turnEndsAt: now() + (cfg.turnSeconds||60)*1000, startedAt: now() });
+      botCaps:bc, saved:false, turnEndsAt: now() + (cfg.turnSeconds||60)*1000, startedAt: now(), updatedAt: now() });
   }
 
   function hostSettle(){
@@ -897,7 +902,7 @@ function App(){
       });
       Store.set(`room/results/${RS.round}`, { r, dateId:RS.dateIds[RS.round], players, bots });
       Store.set("room/state", { ...RS, phase:"reveal", botCaps:nb, turnEndsAt:null,
-        revealEndsAt: now() + (cfg.revealSeconds||30)*1000 });
+        revealEndsAt: now() + (cfg.revealSeconds||30)*1000, updatedAt: now() });
     } finally { setTimeout(()=>{ settlingRef.current=false; }, 1500); }
   }
 
@@ -905,18 +910,18 @@ function App(){
     if(!RS || RS.phase!=="reveal" || advRef.current) return;
     advRef.current = true;
     Store.set("room/state", { ...RS, round:RS.round+1, phase:"betting", revealEndsAt:null,
-      turnEndsAt: now() + (cfg.turnSeconds||60)*1000 });
+      turnEndsAt: now() + (cfg.turnSeconds||60)*1000, updatedAt: now() });
     setTimeout(()=>{ advRef.current = false; }, 1500);
   }
 
   function hostEnd(){
     if(!RS) return;
-    if(RS.saved) { Store.set("room/state", {...RS, phase:"finished", turnEndsAt:null, revealEndsAt:null}); return; }
+    if(RS.saved) { Store.set("room/state", {...RS, phase:"finished", turnEndsAt:null, revealEndsAt:null, updatedAt: now()}); return; }
     Object.values(RP).forEach(p=>{
       if(p.playing) Store.push("leaderboard", { name:p.name, capital:Math.round(p.capital),
         ret:(p.capital-START_CAPITAL)/START_CAPITAL, rounds:(RS.round||0)+1, ts:Date.now() });
     });
-    Store.set("room/state", { ...RS, phase:"finished", saved:true, turnEndsAt:null, revealEndsAt:null });
+    Store.set("room/state", { ...RS, phase:"finished", saved:true, turnEndsAt:null, revealEndsAt:null, updatedAt: now() });
   }
 
   function hostReset(){
@@ -934,6 +939,18 @@ function App(){
     Store.remove("room/players");
     Store.set("room/state", { phase:"lobby" });
   }
+
+  // 방치 자동 초기화: 마지막 진행 후 30분 넘게 멈춰 있으면 룸을 비워 새로 쓸 수 있게 함
+  useEffect(()=>{
+    if(conn!=="online" || !RS || !RS.phase || RS.phase==="lobby" || staleRef.current) return;
+    const last = RS.updatedAt || RS.startedAt || 0;
+    if(now() - last > IDLE_RESET_MS){
+      staleRef.current = true;
+      Store.remove("room/bets"); Store.remove("room/results"); Store.remove("room/players");
+      Store.set("room/state", { phase:"lobby" });
+      setTimeout(()=>{ staleRef.current = false; }, 5000);
+    }
+  });
 
   // host automation (host tab must stay open):
   //  - betting: settle on timer expiry, or ~1.5s after every active player has bet
@@ -960,7 +977,9 @@ function App(){
   function soloStart(){
     if(!name.trim()) return;
     lsSet("mpt_name", name.trim());
-    const base = dbs[lang] || SAMPLE_DB;
+    const full = dbs[lang] || SAMPLE_DB;
+    const curL = full.filter(d=>d.curated);
+    const base = (cfg.curatedOnly && curL.length>0) ? curL : full;
     const snapshot = JSON.parse(JSON.stringify(cfg));
     const n = Math.max(1, Math.min(snapshot.roundsPerSession, base.length));
     setSc(snapshot);
@@ -1327,6 +1346,9 @@ function App(){
           </Row>
           <Row tt={t.rSolo} d={t.rSoloD}>
             <Switch on={!!cfg.soloEnabled} set={v=>saveCfg({...cfg, soloEnabled:v})} />
+          </Row>
+          <Row tt={t.rCurated} d={t.rCuratedD(anyDb.filter(d=>d.curated).length)}>
+            <Switch on={!!cfg.curatedOnly} set={v=>saveCfg({...cfg, curatedOnly:v})} />
           </Row>
         </div>
 
