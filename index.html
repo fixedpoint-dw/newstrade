@@ -88,6 +88,7 @@ input[type=file]{font-size:12px;}
 .badge.novice{background:#fdf3dc; color:#8a6410; border-color:#e5c97e;}
 .badge.intermediate{background:#e3f0fb; color:#1c5a9e; border-color:#9cc4e8;}
 .badge.advanced{background:#efe8fb; color:#5b3aa6; border-color:#c3aef0;}
+.badge.expert{background:#1c1a16; color:#f0e9d8; border-color:#1c1a16;}
 
 /* steps */
 .step{font-size:11px; font-weight:800; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-bottom:6px;}
@@ -511,6 +512,8 @@ const BOT_META = {
                  desc:{en:"Weighs offsetting macro factors",ko:"거시 논리로 호재·악재의 상쇄를 계산"} },
   advanced:    { cls:"advanced",     name:{en:"Advanced Bot",ko:"고급 봇"},
                  desc:{en:"Asks what's already priced in, values information",ko:"'이미 가격에 반영됐는가'와 정보의 가치까지 판단"} },
+  expert:      { cls:"expert",       name:{en:"Pro Trader Bot",ko:"전문 트레이더 봇"},
+                 desc:{en:"Calibrated 65% hit rate + disciplined 5× sizing — what skill buys (synthetic benchmark)",ko:"적중률 65%로 보정된 가상 전문가 — 절제된 5배 사이징이 복리로 사는 것 (수업에서 공개 권장)"} },
   kelly:       { cls:"advanced",     name:{en:"Kelly Bot",ko:"켈리 봇"},
                  desc:{en:"Same crystal ball, bets only 10% — sizing first",ko:"같은 크리스털 볼, 그러나 10%만 — 사이징 우선"} },
   yolo:        { cls:"novice",       name:{en:"YOLO Bot",ko:"올인 봇"},
@@ -702,7 +705,7 @@ ko: {
 }};
 
 const DEFAULT_CONFIG = {
-  bots:{ novice:true, intermediate:true, advanced:true },
+  bots:{ novice:true, intermediate:true, advanced:true, expert:true },
   infoFeature:true, infoPrice:10000, revealMode:false, botsCanBuy:true,
   roundsPerSession:10, turnSeconds:60, revealSeconds:30, showGap:true, soloEnabled:false, curatedOnly:false, cbMode:false
 };
@@ -877,7 +880,7 @@ function App(){
     const ids = shuffle(base.map(d=>d.id)).slice(0, nR);
     const cfgS = { infoFeature: cbOn? false : cfg.infoFeature, infoPrice:cfg.infoPrice, revealMode:cfg.revealMode,
                    botsCanBuy:cfg.botsCanBuy, bots:{...cfg.bots}, cbMode:cbOn, maxPos: cbOn? 5000 : MAX_POS };
-    const bc = {}; (cbOn? ["kelly","yolo"] : activeBots).forEach(b=>bc[b]=START_CAPITAL);
+    const bc = {}; (cbOn? Object.keys((cbList[0]||{}).cb_bots||{kelly:1,yolo:1}) : activeBots).forEach(b=>bc[b]=START_CAPITAL);
     Store.remove("room/bets"); Store.remove("room/results");
     Object.keys(RP).forEach(id2=>{
       Store.set(`room/players/${id2}/capital`, START_CAPITAL);
@@ -917,6 +920,7 @@ function App(){
         if(cfgS.cbMode){ dec = (d.cb_bots||{})[b]; if(!dec) return; }
         else {
           const bd = d.bots[b];
+          if(!bd) return;
           buys = cfgS.infoFeature && cfgS.botsCanBuy && bd.informed.buy && nb[b] > cfgS.infoPrice;
           dec = buys ? bd.informed : bd.base;
           fee = buys ? cfgS.infoPrice : 0;
@@ -1015,7 +1019,7 @@ function App(){
     setSc(snapshot);
     setDays(shuffle(base).slice(0, n));
     setI(0); setCap(START_CAPITAL); setNRounds(0);
-    const bc={}; (scbOn? ["kelly","yolo"] : activeBots).forEach(b=>bc[b]=START_CAPITAL);
+    const bc={}; (scbOn? Object.keys((cbL[0]||{}).cb_bots||{kelly:1,yolo:1}) : activeBots).forEach(b=>bc[b]=START_CAPITAL);
     setBotCaps(bc);
     setBought(false); setPos(0); setRes(null);
     setView("play");
@@ -1032,6 +1036,7 @@ function App(){
       if(sc.cbMode){ dd = (day.cb_bots||{})[b]; if(!dd) return; }
       else {
         const bd = day.bots[b];
+        if(!bd) return;
         buys = sc.infoFeature && sc.botsCanBuy && bd.informed.buy && nb[b] > sc.infoPrice;
         dd = buys ? bd.informed : bd.base;
         fee = buys ? sc.infoPrice : 0;
@@ -1349,7 +1354,7 @@ function App(){
 
         <div className="card tight" style={{marginBottom:16}}>
           <p className="section-t">{t.s1}</p>
-          {["novice","intermediate","advanced"].map(b=>
+          {["novice","intermediate","advanced","expert"].map(b=>
             <Row key={b} tt={<span className={"badge "+BOT_META[b].cls}>{bName(b)}</span>} d={BOT_META[b].desc[lang]}>
               <Switch on={cfg.bots[b]} set={v=>saveCfg({...cfg, bots:{...cfg.bots,[b]:v}})} />
             </Row>)}
