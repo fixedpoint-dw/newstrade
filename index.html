@@ -595,6 +595,7 @@ en: {
   round:"Round", capitalAvail:"Capital", timeLeft:"Time left", settling:"Time's up — settling…",
   stepPos:"STEP 1 · Position — drag left to short, right to go long", stepOrder:"STEP 2 · Order",
   posLong:v=>`Long ${v}%`, posShort:v=>`Short ${v}%`, posFlat:"No position", lev:x=>`${x}× leverage`,
+  posHelp:(ap,w)=> ap<=100 ? `You are risking ${ap}% of your capital (${w} per 1% index move)` : `All of your capital + ${ap-100}% borrowed on margin — each 1% index move ≈ ±${w}`,
   varNote:v=>`95% VaR — estimated worst-day loss ≈ −${v}% of capital`, varZero:"Center = sit out · beyond ±100% = leverage",
   wiped:"💀 Wiped out", wipedMsg:"Your capital is gone — your game is over. You can keep watching the news, results and standings.",
   submit:"Place order", resubmit:"Update order", pass:"Sit out this round (no bet)",
@@ -686,6 +687,7 @@ ko: {
   round:"Round", capitalAvail:"가용자본", timeLeft:"남은 시간", settling:"시간 종료 — 정산 중…",
   stepPos:"STEP 1 · 포지션 — 왼쪽은 매도, 오른쪽은 매수", stepOrder:"STEP 2 · 주문",
   posLong:v=>`매수(Long) ${v}%`, posShort:v=>`매도(Short) ${v}%`, posFlat:"무포지션", lev:x=>`레버리지 ×${x}`,
+  posHelp:(ap,w)=> ap<=100 ? `자본의 ${ap}%를 겁니다 · 지수 1% 변동 ≈ ±${w}` : `자본 전부 + 증거금 차입 ${ap-100}% · 지수 1% 변동 ≈ ±${w}`,
   varNote:v=>`95% VaR — 예상 최악 하루 손실 ≈ 자본의 −${v}%`, varZero:"가운데 = 관망 · ±100% 초과 = 레버리지",
   wiped:"💀 파산", wipedMsg:"자본이 모두 사라졌습니다 — 게임이 종료되었습니다. 뉴스와 결과, 순위는 계속 볼 수 있습니다.",
   submit:"주문 체결", resubmit:"주문 수정", pass:"이번 라운드 관망 (베팅 안 함)",
@@ -795,8 +797,17 @@ function App(){
     Store.on("room/bets", v => setRB(v||{}));
     Store.on("room/results", v => setRR(v||{}));
     loadFiles();
-    const iv = setInterval(()=>setTick(x=>x+1), 400);
-    return ()=>clearInterval(iv);
+    // 심장박동: 백그라운드 탭에서 setInterval이 감속되면 호스트의 자동 정산이
+    // 늦어지므로, 감속 대상이 아닌 웹워커에서 틱을 쏘고 인터벌은 예비로 둔다.
+    const tick = ()=>setTick(x=>x+1);
+    let worker = null;
+    try {
+      const blob = new Blob(["setInterval(function(){postMessage(0)},500)"], {type:"text/javascript"});
+      worker = new Worker(URL.createObjectURL(blob));
+      worker.onmessage = tick;
+    } catch(e) { /* 워커 불가 환경은 인터벌만 사용 */ }
+    const iv = setInterval(tick, 400);
+    return ()=>{ clearInterval(iv); if(worker) worker.terminate(); };
   },[]);
 
   // restore my bet on round change / refresh
@@ -1524,7 +1535,7 @@ function App(){
                   </span>
                   {absPos>100 && <span className="muted" style={{marginLeft:8, fontSize:12, fontWeight:700}}>{t.lev((absPos/100).toFixed(1))}</span>}
                 </div>
-                {absPos>0 && <div className="muted tnum" style={{textAlign:"center", fontSize:12}}>{KRW(dispCap*absPos/100)}</div>}
+                {absPos>0 && <div className="muted" style={{textAlign:"center", fontSize:12}}>{t.posHelp(absPos, KRW(dispCap*absPos/100*0.01))}</div>}
                 <input type="range" min={-MP} max={MP} step={cbm?50:10} value={pos} disabled={remain<=0}
                   onChange={e=>setMyBet({...myBet, pos:+e.target.value})} />
                 <div style={{display:"flex", justifyContent:"space-between", fontSize:10, color:"var(--muted)"}}>
@@ -1661,7 +1672,7 @@ function App(){
               </span>
               {Math.abs(pos)>100 && <span className="muted" style={{marginLeft:8, fontSize:12, fontWeight:700}}>{t.lev((Math.abs(pos)/100).toFixed(1))}</span>}
             </div>
-            {pos!==0 && <div className="muted tnum" style={{textAlign:"center", fontSize:12}}>{KRW(cap*Math.abs(pos)/100)}</div>}
+            {pos!==0 && <div className="muted" style={{textAlign:"center", fontSize:12}}>{t.posHelp(Math.abs(pos), KRW(cap*Math.abs(pos)/100*0.01))}</div>}
             <input type="range" min={-(sc.maxPos||MAX_POS)} max={sc.maxPos||MAX_POS} step={sc.cbMode?50:10} value={pos} onChange={e=>setPos(+e.target.value)} />
             <div style={{display:"flex", justifyContent:"space-between", fontSize:10, color:"var(--muted)"}}>
               <span>◀ {t.short} {sc.maxPos||MAX_POS}%</span><span>0</span><span>{t.long} {sc.maxPos||MAX_POS}% ▶</span>
