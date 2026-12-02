@@ -838,13 +838,14 @@ function App(){
   function writeBet(nb){
     setMyBet(nb);
     const p = Math.max(-MAX_POS, Math.min(MAX_POS, nb.pos||0));
-    Store.set(`room/bets/${RS.round}/${pid}`, { pos:p, dir: p>0?1:p<0?-1:0, size:Math.abs(p), bought:nb.bought, ts:Date.now() });
+    Store.set(`room/bets/${RS.round}/${pid}`, { pos:p, dir: p>0?1:p<0?-1:0, size:Math.abs(p), bought:nb.bought, placed:true, ts:Date.now() });
   }
   const classBuyInfo = () => {
     const me = RP[pid]; if(!me || me.busted || myBet.bought) return;
     const price = (RS.cfg&&RS.cfg.infoPrice)||cfg.infoPrice;
     if(me.capital <= price) return;
-    writeBet({...myBet, bought:true});
+    setMyBet({...myBet, bought:true});
+    Store.set(`room/bets/${RS.round}/${pid}/bought`, true);
   };
 
   // ---- host actions ----
@@ -961,7 +962,7 @@ function App(){
       if(RS.turnEndsAt && now() > RS.turnEndsAt){ hostSettle(); return; }
       const act = Object.entries(RP).filter(([,p])=>p.playing && !p.busted && p.online!==false);
       const bets = RB[RS.round]||{};
-      const allIn = act.length>0 && act.every(([id2])=>{ const b=bets[id2]; return b && (b.pos!=null || b.dir!=null); });
+      const allIn = act.length>0 && act.every(([id2])=>{ const b=bets[id2]; return b && b.placed; });
       if(allIn){
         if(!allInRef.current) allInRef.current = now();
         else if(now() - allInRef.current > 1500) hostSettle();
@@ -1220,7 +1221,7 @@ function App(){
               <table><thead><tr><th>{t.thPlayer}</th><th className="r">{t.colBet}</th><th className="r">{phase==="reveal"? t.thPnl : t.thCap}</th></tr></thead>
                 <tbody>{Object.entries(RP).filter(([,p])=>p.playing).sort((a,b)=>b[1].capital-a[1].capital).map(([id2,p])=>{
                   const b = bets[id2]; const pr = result && result.players && result.players[id2];
-                  const betTxt = b ? ((b.dir===1?"▲":b.dir===-1?"▼":"·")+" "+(b.size||0)+"%"+(b.bought?" 📰":"")) : t.noBet;
+                  const betTxt = b ? (b.placed ? ((b.dir===1?"▲":b.dir===-1?"▼":"·")+" "+(b.size||0)+"%"+(b.bought?" 📰":"")) : (b.bought? "📰" : t.noBet)) : t.noBet;
                   return <tr key={id2}><td>{p.busted&&"💀 "}{p.name}{p.online===false && <span className="muted" style={{fontSize:11}}> ({t.offlineTag})</span>}</td>
                     <td className="r tnum">{betTxt}</td>
                     <td className={"r tnum "+((phase==="reveal"&&pr)? cls(pr.pnl-0.000001):"")}>
@@ -1301,7 +1302,7 @@ function App(){
                   return <tr key={id2}>
                     <td>{p.name}{p.busted && " 💀"}{p.online===false && <span className="muted" style={{fontSize:11}}> ({t.offlineTag})</span>}{!p.playing && <span className="muted"> ⌛</span>}</td>
                     <td className="r tnum">{KRW(p.capital)}</td>
-                    <td className="r tnum">{phase==="betting" ? (b ? ((b.dir===1?"▲":b.dir===-1?"▼":"·")+" "+(b.size||0)+"%"+(b.bought?" 📰":"")) : t.noBet) : ""}</td>
+                    <td className="r tnum">{phase==="betting" ? (b ? (b.placed ? ((b.dir===1?"▲":b.dir===-1?"▼":"·")+" "+(b.size||0)+"%"+(b.bought?" 📰":"")) : (b.bought? "📰" : t.noBet)) : t.noBet) : ""}</td>
                   </tr>;})}
                 </tbody></table>
             </div>}
@@ -1415,7 +1416,7 @@ function App(){
       const remain = RS.turnEndsAt ? RS.turnEndsAt - now() : 0;
       const frac = RS.turnEndsAt ? Math.max(0, Math.min(1, remain / ((cfg.turnSeconds||60)*1000))) : 0;
       const mineBet = RB[RS.round]&&RB[RS.round][pid];
-      const hasBet = !!(mineBet && (mineBet.pos!=null || mineBet.dir!=null));
+      const hasBet = !!(mineBet && mineBet.placed);
       const price = cfgS.infoPrice;
       const dispCap = me.capital - (myBet.bought? price:0);
       const iAmOut = !!me.busted;
