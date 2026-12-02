@@ -563,7 +563,7 @@ en: {
   rSolo:"Solo practice mode", rSoloD:"Off by default — with unlimited replays, students could memorize the days before class.",
   rCurated:"Curated days only", rCuratedD:n=> n>0 ? `Use only the ${n} days marked by curate_dates.py — days when the morning paper's tone matched the market's direction. Deliberate selection bias; worth disclosing to students.` : "No curated days found in the data files — run curate_dates.py on the two JSONs and re-upload them.",
   dataD:"Put game_database_en.json / game_database_ko.json next to index.html in the repo.",
-  dataLoaded:n=>`loaded · ${n} days`, dataMissing:"not found → built-in sample", reload:"Reload files",
+  dataLoaded:(n,c)=>`loaded · ${n} days${c? ` · ${c} curated`:""}`, dataMissing:"not found → built-in sample", reload:"Reload files",
   lbReset:"Reset leaderboard", lbResetC:"Delete the entire leaderboard? This cannot be undone.",
   waitTitle:"Waiting room", waitSub:"The host will start the game shortly. Read the briefing while you wait.",
   waitBrief:"Briefing", playersHere:n=>`Players in the room (${n})`,
@@ -647,7 +647,7 @@ ko: {
   rSolo:"혼자 연습 모드", rSoloD:"기본 꺼짐 — 무제한 반복 플레이로 수업 전에 날짜와 정답을 외울 수 있습니다.",
   rCurated:"큐레이션된 날만 사용", rCuratedD:n=> n>0 ? `curate_dates.py가 표시한 ${n}일 — 조간의 논조와 시장 방향이 일치했던 날 — 만 출제합니다. 의도된 선별이므로 수업에서 공개를 권장합니다.` : "데이터 파일에 큐레이션 표시가 없습니다 — 두 JSON에 curate_dates.py를 실행한 뒤 다시 업로드하세요.",
   dataD:"저장소에서 index.html과 같은 폴더에 game_database_en.json / game_database_ko.json을 두세요.",
-  dataLoaded:n=>`로드됨 · ${n}일`, dataMissing:"없음 → 내장 샘플 사용", reload:"파일 다시 불러오기",
+  dataLoaded:(n,c)=>`로드됨 · ${n}일${c? ` · 큐레이션 ${c}일`:""}`, dataMissing:"없음 → 내장 샘플 사용", reload:"파일 다시 불러오기",
   lbReset:"리더보드 초기화", lbResetC:"리더보드 전체를 삭제할까요? 되돌릴 수 없습니다.",
   waitTitle:"대기실", waitSub:"곧 호스트가 게임을 시작합니다. 기다리는 동안 브리핑을 읽어보세요.",
   waitBrief:"게임 브리핑", playersHere:n=>`대기 중인 플레이어 (${n})`,
@@ -1355,8 +1355,8 @@ function App(){
 
         <div className="card tight" style={{marginBottom:16}}>
           <p className="section-t">{t.s4}</p>
-          <Row tt={<span>EN — {dbs.en? t.dataLoaded(dbs.en.length) : t.dataMissing}</span>} d={DB_FILES.en}></Row>
-          <Row tt={<span>KO — {dbs.ko? t.dataLoaded(dbs.ko.length) : t.dataMissing}</span>} d={DB_FILES.ko}></Row>
+          <Row tt={<span>EN — {dbs.en? t.dataLoaded(dbs.en.length, dbs.en.filter(x=>x.curated).length) : t.dataMissing}</span>} d={DB_FILES.en}></Row>
+          <Row tt={<span>KO — {dbs.ko? t.dataLoaded(dbs.ko.length, dbs.ko.filter(x=>x.curated).length) : t.dataMissing}</span>} d={DB_FILES.ko}></Row>
           <div style={{paddingTop:10, display:"flex", gap:14, alignItems:"center"}}>
             <button className="btn sm ghost" onClick={loadFiles}>{t.reload}</button>
             <span className="muted" style={{fontSize:12}}>{t.dataD}</span>
