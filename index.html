@@ -510,7 +510,11 @@ const BOT_META = {
   intermediate:{ cls:"intermediate", name:{en:"Intermediate Bot",ko:"중급 봇"},
                  desc:{en:"Weighs offsetting macro factors",ko:"거시 논리로 호재·악재의 상쇄를 계산"} },
   advanced:    { cls:"advanced",     name:{en:"Advanced Bot",ko:"고급 봇"},
-                 desc:{en:"Asks what's already priced in, values information",ko:"'이미 가격에 반영됐는가'와 정보의 가치까지 판단"} }
+                 desc:{en:"Asks what's already priced in, values information",ko:"'이미 가격에 반영됐는가'와 정보의 가치까지 판단"} },
+  kelly:       { cls:"advanced",     name:{en:"Kelly Bot",ko:"켈리 봇"},
+                 desc:{en:"Same crystal ball, bets only 10% — sizing first",ko:"같은 크리스털 볼, 그러나 10%만 — 사이징 우선"} },
+  yolo:        { cls:"novice",       name:{en:"YOLO Bot",ko:"올인 봇"},
+                 desc:{en:"Same direction at 50× leverage",ko:"같은 방향에 50배 레버리지 올인"} }
 };
 
 const STR = {
@@ -562,6 +566,13 @@ en: {
   rGap:"Show overnight gap", rGapD:"Today's open vs yesterday's close — knowable at bet time. Turn off if it feels too revealing.",
   rSolo:"Solo practice mode", rSoloD:"Off by default — with unlimited replays, students could memorize the days before class.",
   rCurated:"Curated days only", rCuratedD:n=> n>0 ? `Use only the ${n} days marked by curate_dates.py — days when the morning paper's tone matched the market's direction. Deliberate selection bias; worth disclosing to students.` : "No curated days found in the data files — run curate_dates.py on the two JSONs and re-upload them.",
+  rCb:"Crystal-ball mode (V2)", rCbD:n=> n>0 ? `Haghani–Dewey replication: every round, everyone sees TOMORROW's front page free (market-reaction stories removed) and bets on today's ${INDEX_NAME} with up to 50× leverage. Draws from ${n} big-event days; the ① bots and the info market are replaced by Kelly-vs-YOLO benchmark bots. Overrides "curated days".` : "No crystal-ball days in the data files — run make_crystal_ball.py and re-upload the two JSONs.",
+  cbMast:"Tomorrow's Front Page", cbMastSub:"🔮 Crystal ball — tomorrow morning's paper with market-reaction stories removed",
+  cbNote:"You are reading tomorrow's news today. Two questions remain: is it already in the price — and how much do you bet?",
+  kvCb:"🔮 Crystal ball — tomorrow's paper free · 50× leverage",
+  cbBrief1:"Each round you see tomorrow morning's front page (market-reaction stories removed) — a crystal ball.",
+  cbBrief2:v=>`Drag the bar to bet on today's ${v} (open→close), up to ±5000% = 50× leverage. Wiped out = eliminated.`,
+  cbBrief3:"Haghani & Dewey (2024) ran this with real money: about half lost, 1 in 6 went bust. Sizing, not foresight, separates survivors.",
   dataD:"Put game_database_en.json / game_database_ko.json next to index.html in the repo.",
   dataLoaded:(n,c)=>`loaded · ${n} days${c? ` · ${c} curated`:""}`, dataMissing:"not found → built-in sample", reload:"Reload files",
   lbReset:"Reset leaderboard", lbResetC:"Delete the entire leaderboard? This cannot be undone.",
@@ -646,6 +657,13 @@ ko: {
   rGap:"오버나이트 갭 표시", rGapD:"당일 시가 vs 전일 종가 — 베팅 시점에 알 수 있는 정보입니다. 과하다고 판단되면 끄세요.",
   rSolo:"혼자 연습 모드", rSoloD:"기본 꺼짐 — 무제한 반복 플레이로 수업 전에 날짜와 정답을 외울 수 있습니다.",
   rCurated:"큐레이션된 날만 사용", rCuratedD:n=> n>0 ? `curate_dates.py가 표시한 ${n}일 — 조간의 논조와 시장 방향이 일치했던 날 — 만 출제합니다. 의도된 선별이므로 수업에서 공개를 권장합니다.` : "데이터 파일에 큐레이션 표시가 없습니다 — 두 JSON에 curate_dates.py를 실행한 뒤 다시 업로드하세요.",
+  rCb:"크리스털 볼 모드 (V2)", rCbD:n=> n>0 ? `Haghani–Dewey 재현: 매 라운드 모두가 '내일자 1면'(시장 반응 기사 삭제)을 공짜로 보고 당일 ${INDEX_NAME}에 최대 50배 레버리지로 베팅합니다. 큰 이벤트 ${n}일에서 출제되며, ① 봇·정보시장 대신 켈리/올인 벤치마크 봇이 나섭니다. '큐레이션된 날' 설정보다 우선합니다.` : "데이터 파일에 크리스털 볼 표시가 없습니다 — make_crystal_ball.py 실행 후 두 JSON을 다시 업로드하세요.",
+  cbMast:"내일의 조간", cbMastSub:"🔮 크리스털 볼 — 내일 아침 신문에서 시장 반응 기사만 삭제한 판",
+  cbNote:"여러분은 내일의 뉴스를 오늘 읽고 있습니다. 남은 질문은 둘 — 이미 가격에 반영됐는가, 그리고 얼마나 걸 것인가.",
+  kvCb:"🔮 크리스털 볼 — 내일 신문 무료 · 레버리지 50배",
+  cbBrief1:"매 라운드 '내일 아침 신문 1면'(시장 반응 기사 삭제)을 미리 봅니다 — 크리스털 볼입니다.",
+  cbBrief2:v=>`바를 움직여 당일 ${v}(시가→종가)에 베팅합니다. 최대 ±5000% = 50배 레버리지, 파산하면 탈락합니다.`,
+  cbBrief3:"Haghani & Dewey(2024)가 진짜 돈으로 실험한 결과: 절반이 손실, 6명 중 1명이 파산했습니다. 생존을 가르는 건 예지력이 아니라 사이징입니다.",
   dataD:"저장소에서 index.html과 같은 폴더에 game_database_en.json / game_database_ko.json을 두세요.",
   dataLoaded:(n,c)=>`로드됨 · ${n}일${c? ` · 큐레이션 ${c}일`:""}`, dataMissing:"없음 → 내장 샘플 사용", reload:"파일 다시 불러오기",
   lbReset:"리더보드 초기화", lbResetC:"리더보드 전체를 삭제할까요? 되돌릴 수 없습니다.",
@@ -686,7 +704,7 @@ ko: {
 const DEFAULT_CONFIG = {
   bots:{ novice:true, intermediate:true, advanced:true },
   infoFeature:true, infoPrice:10000, revealMode:false, botsCanBuy:true,
-  roundsPerSession:10, turnSeconds:60, revealSeconds:30, showGap:true, soloEnabled:false, curatedOnly:false
+  roundsPerSession:10, turnSeconds:60, revealSeconds:30, showGap:true, soloEnabled:false, curatedOnly:false, cbMode:false
 };
 
 const START_CAPITAL = 1000000;
@@ -837,7 +855,8 @@ function App(){
 
   function writeBet(nb){
     setMyBet(nb);
-    const p = Math.max(-MAX_POS, Math.min(MAX_POS, nb.pos||0));
+    const lim = (RS && RS.cfg && RS.cfg.maxPos) || MAX_POS;
+    const p = Math.max(-lim, Math.min(lim, nb.pos||0));
     Store.set(`room/bets/${RS.round}/${pid}`, { pos:p, dir: p>0?1:p<0?-1:0, size:Math.abs(p), bought:nb.bought, placed:true, ts:Date.now() });
   }
   const classBuyInfo = () => {
@@ -850,13 +869,15 @@ function App(){
 
   // ---- host actions ----
   function hostStart(){
+    const cbList = anyDb.filter(d=>d.cb && d.cb_bots);
+    const cbOn = !!cfg.cbMode && cbList.length>0;
     const curList = anyDb.filter(d=>d.curated);
-    const base = (cfg.curatedOnly && curList.length>0) ? curList : anyDb;
+    const base = cbOn ? cbList : (cfg.curatedOnly && curList.length>0) ? curList : anyDb;
     const nR = Math.max(1, Math.min(cfg.roundsPerSession, base.length));
     const ids = shuffle(base.map(d=>d.id)).slice(0, nR);
-    const cfgS = { infoFeature:cfg.infoFeature, infoPrice:cfg.infoPrice, revealMode:cfg.revealMode,
-                   botsCanBuy:cfg.botsCanBuy, bots:{...cfg.bots} };
-    const bc = {}; activeBots.forEach(b=>bc[b]=START_CAPITAL);
+    const cfgS = { infoFeature: cbOn? false : cfg.infoFeature, infoPrice:cfg.infoPrice, revealMode:cfg.revealMode,
+                   botsCanBuy:cfg.botsCanBuy, bots:{...cfg.bots}, cbMode:cbOn, maxPos: cbOn? 5000 : MAX_POS };
+    const bc = {}; (cbOn? ["kelly","yolo"] : activeBots).forEach(b=>bc[b]=START_CAPITAL);
     Store.remove("room/bets"); Store.remove("room/results");
     Object.keys(RP).forEach(id2=>{
       Store.set(`room/players/${id2}/capital`, START_CAPITAL);
@@ -880,7 +901,7 @@ function App(){
         if(!p.playing || p.busted) return;
         const b = bets[id2]||{};
         const bdir = (b.dir===1||b.dir===-1)? b.dir : 0;
-        const bsize = Math.min(MAX_POS, Math.abs(b.size||0));
+        const bsize = Math.min(cfgS.maxPos||MAX_POS, Math.abs(b.size||0));
         const fee = (cfgS.infoFeature && b.bought)? cfgS.infoPrice : 0;
         const betAmt = Math.max(0,(p.capital-fee)) * (bdir===0?0:bsize)/100;
         const pnl = bdir*betAmt*r - fee;
@@ -892,13 +913,17 @@ function App(){
       });
       const bots = {}; const nb = {...(RS.botCaps||{})};
       Object.keys(nb).forEach(b=>{
-        const bd = d.bots[b];
-        const buys = cfgS.infoFeature && cfgS.botsCanBuy && bd.informed.buy && nb[b] > cfgS.infoPrice;
-        const dec = buys ? bd.informed : bd.base;
-        const fee = buys ? cfgS.infoPrice : 0;
+        let dec, buys = false, fee = 0;
+        if(cfgS.cbMode){ dec = (d.cb_bots||{})[b]; if(!dec) return; }
+        else {
+          const bd = d.bots[b];
+          buys = cfgS.infoFeature && cfgS.botsCanBuy && bd.informed.buy && nb[b] > cfgS.infoPrice;
+          dec = buys ? bd.informed : bd.base;
+          fee = buys ? cfgS.infoPrice : 0;
+        }
         const bbet = (nb[b]-fee) * dec.size/100;
         const bpnl = dec.dir*bbet*r - fee;
-        nb[b] += bpnl;
+        nb[b] = Math.max(0, nb[b] + bpnl);
         bots[b] = { dir:dec.dir, size:dec.size, rationale:dec.rationale, buys, pnl:bpnl, capital:nb[b] };
       });
       Store.set(`room/results/${RS.round}`, { r, dateId:RS.dateIds[RS.round], players, bots });
@@ -979,14 +1004,18 @@ function App(){
     if(!name.trim()) return;
     lsSet("mpt_name", name.trim());
     const full = dbs[lang] || SAMPLE_DB;
+    const cbL = full.filter(d=>d.cb && d.cb_bots);
+    const scbOn = !!cfg.cbMode && cbL.length>0;
     const curL = full.filter(d=>d.curated);
-    const base = (cfg.curatedOnly && curL.length>0) ? curL : full;
+    const base = scbOn ? cbL : (cfg.curatedOnly && curL.length>0) ? curL : full;
     const snapshot = JSON.parse(JSON.stringify(cfg));
+    snapshot.cbMode = scbOn; snapshot.maxPos = scbOn? 5000 : MAX_POS;
+    if(scbOn) snapshot.infoFeature = false;
     const n = Math.max(1, Math.min(snapshot.roundsPerSession, base.length));
     setSc(snapshot);
     setDays(shuffle(base).slice(0, n));
     setI(0); setCap(START_CAPITAL); setNRounds(0);
-    const bc={}; activeBots.forEach(b=>bc[b]=START_CAPITAL);
+    const bc={}; (scbOn? ["kelly","yolo"] : activeBots).forEach(b=>bc[b]=START_CAPITAL);
     setBotCaps(bc);
     setBought(false); setPos(0); setRes(null);
     setView("play");
@@ -999,13 +1028,17 @@ function App(){
     const pnl = pDir * bet * r;
     const bres = {}; const nb = {...botCaps};
     Object.keys(nb).forEach(b=>{
-      const bd = day.bots[b];
-      const buys = sc.infoFeature && sc.botsCanBuy && bd.informed.buy && nb[b] > sc.infoPrice;
-      const dd = buys ? bd.informed : bd.base;
-      const fee = buys ? sc.infoPrice : 0;
+      let dd, buys = false, fee = 0;
+      if(sc.cbMode){ dd = (day.cb_bots||{})[b]; if(!dd) return; }
+      else {
+        const bd = day.bots[b];
+        buys = sc.infoFeature && sc.botsCanBuy && bd.informed.buy && nb[b] > sc.infoPrice;
+        dd = buys ? bd.informed : bd.base;
+        fee = buys ? sc.infoPrice : 0;
+      }
       const bbet = (nb[b]-fee) * dd.size/100;
       const bpnl = dd.dir*bbet*r - fee;
-      nb[b] += bpnl;
+      nb[b] = Math.max(0, nb[b] + bpnl);
       bres[b] = { dir:dd.dir, size:dd.size, rationale:dd.rationale, buys, pnl:bpnl, cap:nb[b] };
     });
     setBotCaps(nb); setCap(Math.max(0, cap+pnl)); setNRounds(n=>n+1);
@@ -1115,8 +1148,13 @@ function App(){
   const SampleWarn = () => usingSample &&
     <div className="notice err" style={{maxWidth:1000, margin:"14px auto 0"}}>{t.dataWarn}</div>;
 
-  const BriefingList = () =>
-    <ol style={{margin:"10px 0 0 18px", color:"var(--muted)", fontSize:13.5}}>
+  const BriefingList = () => cfg.cbMode
+    ? <ol style={{margin:"10px 0 0 18px", color:"var(--muted)", fontSize:13.5}}>
+        <li>{t.cbBrief1}</li>
+        <li>{t.cbBrief2(INDEX_NAME)}</li>
+        <li>{t.cbBrief3}</li>
+      </ol>
+    : <ol style={{margin:"10px 0 0 18px", color:"var(--muted)", fontSize:13.5}}>
       <li>{t.howto1}</li>
       <li>{t.howto2}</li>
       <li>{t.howtoLev}</li>
@@ -1136,7 +1174,7 @@ function App(){
         <div className="kv">
           <div className="box"><div className="k">{t.kvCapital}</div><div className="v tnum">{KRW(START_CAPITAL)}</div></div>
           <div className="box"><div className="k">{t.kvRounds}</div><div className="v">{t.kvRoundsVal(Math.min(cfg.roundsPerSession, anyDb.length))}</div></div>
-          <div className="box"><div className="k">{t.kvInfo}</div><div className="v">{cfg.infoFeature? t.kvInfoOn(KRW(cfg.infoPrice)) : t.kvInfoOff}</div></div>
+          <div className="box"><div className="k">{t.kvInfo}</div><div className="v">{cfg.cbMode? t.kvCb : cfg.infoFeature? t.kvInfoOn(KRW(cfg.infoPrice)) : t.kvInfoOff}</div></div>
           <div className="box"><div className="k">{t.kvBots}</div><div className="v">{activeBots.length? activeBots.map(bName).join(" · ") : t.kvBotsNone}</div></div>
         </div>
         <input type="text" placeholder={t.namePh} value={name} maxLength={20}
@@ -1175,6 +1213,7 @@ function App(){
     const playing = Object.values(RP).filter(p=>p.playing).length;
     const bets = RS? (RB[RS.round]||{}) : {};
     const SessionView = () => {
+      const cbm = !!(RS && RS.cfg && RS.cfg.cbMode);
       const dS = RS && RS.dateIds ? dayById(RS.dateIds[Math.min(RS.round||0, RS.dateIds.length-1)]) : null;
       const result = RS ? RR[RS.round] : null;
       const remain = RS && RS.phase==="betting" && RS.turnEndsAt ? RS.turnEndsAt - now() : 0;
@@ -1206,14 +1245,14 @@ function App(){
           <div className="card">
             <div className="masthead">
               <div className="edition"><span>{t.edition}</span><span>{t.dateHidden}</span></div>
-              <h2>{t.masthead}</h2>
+              <h2>{cbm? t.cbMast : t.masthead}</h2>
             </div>
             {phase==="reveal" && result && <div style={{textAlign:"center", margin:"6px 0 10px"}}>
               <div style={{fontSize:10.5, letterSpacing:"1px", textTransform:"uppercase", color:"var(--muted)"}}>{t.resultLabel}</div>
               <div className={"tnum "+cls(result.r)} style={{fontSize:30, fontWeight:900}}>{pctf(result.r)}</div>
             </div>}
             <MarketStrip m={dS.market}/>
-            <Headlines items={dS.headlines}/>
+            <Headlines items={cbm? dS.next_day_noisy : dS.headlines}/>
           </div>
           <div style={{display:"grid", gap:14}}>
             <div className="card tight">
@@ -1310,7 +1349,7 @@ function App(){
 
         <div className="card tight" style={{marginBottom:16}}>
           <p className="section-t">{t.s1}</p>
-          {Object.keys(BOT_META).map(b=>
+          {["novice","intermediate","advanced"].map(b=>
             <Row key={b} tt={<span className={"badge "+BOT_META[b].cls}>{bName(b)}</span>} d={BOT_META[b].desc[lang]}>
               <Switch on={cfg.bots[b]} set={v=>saveCfg({...cfg, bots:{...cfg.bots,[b]:v}})} />
             </Row>)}
@@ -1351,6 +1390,9 @@ function App(){
           <Row tt={t.rCurated} d={t.rCuratedD(anyDb.filter(d=>d.curated).length)}>
             <Switch on={!!cfg.curatedOnly} set={v=>saveCfg({...cfg, curatedOnly:v})} />
           </Row>
+          <Row tt={t.rCb} d={t.rCbD(anyDb.filter(d=>d.cb).length)}>
+            <Switch on={!!cfg.cbMode} set={v=>saveCfg({...cfg, cbMode:v})} />
+          </Row>
         </div>
 
         <div className="card tight" style={{marginBottom:16}}>
@@ -1390,7 +1432,7 @@ function App(){
           <div className="kv">
             <div className="box"><div className="k">{t.kvCapital}</div><div className="v tnum">{KRW(START_CAPITAL)}</div></div>
             <div className="box"><div className="k">{t.kvRounds}</div><div className="v">{t.kvRoundsVal(Math.min(cfg.roundsPerSession, anyDb.length))}</div></div>
-            <div className="box"><div className="k">{t.kvInfo}</div><div className="v">{cfg.infoFeature? t.kvInfoOn(KRW(cfg.infoPrice)) : t.kvInfoOff}</div></div>
+            <div className="box"><div className="k">{t.kvInfo}</div><div className="v">{cfg.cbMode? t.kvCb : cfg.infoFeature? t.kvInfoOn(KRW(cfg.infoPrice)) : t.kvInfoOff}</div></div>
             <div className="box"><div className="k">⏱</div><div className="v tnum">{(cfg.turnSeconds||60)}s / round</div></div>
           </div>
           <h3 className="mini">{t.waitBrief}</h3>
@@ -1421,6 +1463,7 @@ function App(){
       const dispCap = me.capital - (myBet.bought? price:0);
       const iAmOut = !!me.busted;
       const pos = myBet.pos||0, absPos = Math.abs(pos);
+      const MP = cfgS.maxPos||MAX_POS, cbm = !!cfgS.cbMode;
       return <div><TopBar/>
         <div className="wrap fade">
           <div className="card tight" style={{marginBottom:14, display:"flex", alignItems:"center", gap:14}}>
@@ -1435,11 +1478,12 @@ function App(){
             <div className="card">
               <div className="masthead">
                 <div className="edition"><span>{t.edition}</span><span>{t.dateHidden}</span></div>
-                <h2>{t.masthead}</h2>
-                <div style={{fontSize:11.5, color:"var(--muted)"}}>{t.mastheadSub}</div>
+                <h2>{cbm? t.cbMast : t.masthead}</h2>
+                <div style={{fontSize:11.5, color:"var(--muted)"}}>{cbm? t.cbMastSub : t.mastheadSub}</div>
               </div>
               <MarketStrip m={d.market}/>
-              <Headlines items={d.headlines} />
+              <Headlines items={cbm? d.next_day_noisy : d.headlines} />
+              {cbm && <p className="footer-note">{t.cbNote}</p>}
               {cfgS.infoFeature && !iAmOut && <div>
                 <div className="cutline"><span>{t.infoCut}</span></div>
                 {!myBet.bought
@@ -1476,10 +1520,10 @@ function App(){
                   {absPos>100 && <span className="muted" style={{marginLeft:8, fontSize:12, fontWeight:700}}>{t.lev((absPos/100).toFixed(1))}</span>}
                 </div>
                 {absPos>0 && <div className="muted tnum" style={{textAlign:"center", fontSize:12}}>{KRW(dispCap*absPos/100)}</div>}
-                <input type="range" min={-MAX_POS} max={MAX_POS} step="10" value={pos} disabled={remain<=0}
+                <input type="range" min={-MP} max={MP} step={cbm?50:10} value={pos} disabled={remain<=0}
                   onChange={e=>setMyBet({...myBet, pos:+e.target.value})} />
                 <div style={{display:"flex", justifyContent:"space-between", fontSize:10, color:"var(--muted)"}}>
-                  <span>◀ {t.short} {MAX_POS}%</span><span>0</span><span>{t.long} {MAX_POS}% ▶</span>
+                  <span>◀ {t.short} {MP}%</span><span>0</span><span>{t.long} {MP}% ▶</span>
                 </div>
                 <div className="muted" style={{fontSize:11.5, textAlign:"center", margin:"6px 0 14px"}}>
                   {absPos>0 ? t.varNote((absPos*VAR95*100).toFixed(1)) : t.varZero}
@@ -1577,11 +1621,12 @@ function App(){
         <div className="card">
           <div className="masthead">
             <div className="edition"><span>{t.edition}</span><span>{t.dateHidden}</span></div>
-            <h2>{t.masthead}</h2>
-            <div style={{fontSize:11.5, color:"var(--muted)"}}>{t.mastheadSub}</div>
+            <h2>{sc.cbMode? t.cbMast : t.masthead}</h2>
+            <div style={{fontSize:11.5, color:"var(--muted)"}}>{sc.cbMode? t.cbMastSub : t.mastheadSub}</div>
           </div>
           <MarketStrip m={day.market}/>
-          <Headlines items={day.headlines} />
+          <Headlines items={sc.cbMode? day.next_day_noisy : day.headlines} />
+          {sc.cbMode && <p className="footer-note">{t.cbNote}</p>}
           {sc.infoFeature && <div>
             <div className="cutline"><span>{t.infoCut}</span></div>
             {!bought
@@ -1612,9 +1657,9 @@ function App(){
               {Math.abs(pos)>100 && <span className="muted" style={{marginLeft:8, fontSize:12, fontWeight:700}}>{t.lev((Math.abs(pos)/100).toFixed(1))}</span>}
             </div>
             {pos!==0 && <div className="muted tnum" style={{textAlign:"center", fontSize:12}}>{KRW(cap*Math.abs(pos)/100)}</div>}
-            <input type="range" min={-MAX_POS} max={MAX_POS} step="10" value={pos} onChange={e=>setPos(+e.target.value)} />
+            <input type="range" min={-(sc.maxPos||MAX_POS)} max={sc.maxPos||MAX_POS} step={sc.cbMode?50:10} value={pos} onChange={e=>setPos(+e.target.value)} />
             <div style={{display:"flex", justifyContent:"space-between", fontSize:10, color:"var(--muted)"}}>
-              <span>◀ {t.short} {MAX_POS}%</span><span>0</span><span>{t.long} {MAX_POS}% ▶</span>
+              <span>◀ {t.short} {sc.maxPos||MAX_POS}%</span><span>0</span><span>{t.long} {sc.maxPos||MAX_POS}% ▶</span>
             </div>
             <div className="muted" style={{fontSize:11.5, textAlign:"center", margin:"6px 0 14px"}}>
               {pos!==0 ? t.varNote((Math.abs(pos)*VAR95*100).toFixed(1)) : t.varZero}
